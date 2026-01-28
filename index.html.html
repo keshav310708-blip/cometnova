@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CometXTR - Gaming News & Esports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --light: #e2e8f0;
+            --glow: rgba(99, 102, 241, 0.4);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .comet {
+            position: absolute;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary));
+            animation: comet-fly 8s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes comet-fly {
+            0% {
+                transform: translate(-100px, -100px) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(100vw + 100px), calc(100vh + 100px)) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px var(--glow));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px var(--glow));
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.1), transparent);
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            color: rgba(226, 232, 240, 0.8);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--glow);
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 3rem 0 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        /* YouTube Videos Section */
+        .youtube-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .video-card {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--glow);
+            border-color: var(--primary);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: var(--dark);
+        }
+
+        .video-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        /* Blog Posts Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .blog-card {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--glow);
+            border-color: var(--primary);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: rgba(226, 232, 240, 0.6);
+        }
+
+        .blog-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--light);
+        }
+
+        .blog-card p {
+            color: rgba(226, 232, 240, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .admin-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--dark);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 2px solid #ef4444;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(99, 102, 241, 0.05);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            color: var(--light);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--glow);
+        }
+
+        .posts-list {
+            margin-top: 2rem;
+        }
+
+        .post-item {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 2px solid #ef4444;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(10, 10, 15, 0.5);
+        }
+
+        footer p {
+            color: rgba(226, 232, 240, 0.6);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .youtube-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">COMETXTR</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#news">Gaming News</a></li>
+                <li><a href="#esports">Esports</a></li>
+            </ul>
+            <button class="admin-btn" onclick="toggleAdmin()">Admin Panel</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>WELCOME TO COMETXTR</h1>
+        <p>Your Ultimate Gaming News & Esports Hub</p>
+        <div class="social-links">
+            <a href="https://www.youtube.com/channel/UCut-LIzJ4yoaLLO1ivE6jQQ" target="_blank" class="social-btn">
+                🎮 YouTube Channel
+            </a>
+            <a href="https://www.instagram.com/cometxtr?igsh=MWd1eDBva3RkazdydA==" target="_blank" class="social-btn">
+                📸 Instagram
+            </a>
+            <a href="mailto:cometxtr@gmail.com" class="social-btn">
+                ✉️ Contact Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- YouTube Videos Section -->
+        <section id="videos">
+            <h2 class="section-header">🎬 Latest Videos</h2>
+            <div class="loading" id="videosLoading">Loading videos...</div>
+            <div class="youtube-grid" id="youtubeVideos"></div>
+        </section>
+
+        <!-- Gaming News Section -->
+        <section id="news">
+            <h2 class="section-header">🔥 Gaming News</h2>
+            <div class="blog-grid" id="blogPosts"></div>
+        </section>
+
+        <!-- Esports Section -->
+        <section id="esports">
+            <h2 class="section-header">🏆 Esports Updates</h2>
+            <div class="blog-grid" id="esportsPosts"></div>
+        </section>
+    </main>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>Admin Panel</h2>
+                <button class="close-btn" onclick="toggleAdmin()">Close</button>
+            </div>
+
+            <form id="postForm">
+                <div class="form-group">
+                    <label>Post Title</label>
+                    <input type="text" id="postTitle" required placeholder="Enter post title...">
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="postCategory" required>
+                        <option value="news">Gaming News</option>
+                        <option value="esports">Esports</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="postContent" required placeholder="Write your post content here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Image Emoji (optional)</label>
+                    <input type="text" id="postEmoji" placeholder="🎮 (Enter any emoji)">
+                </div>
+
+                <button type="submit" class="submit-btn">Publish Post</button>
+            </form>
+
+            <div class="posts-list" id="postsList">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Manage Posts</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 CometXTR. All rights reserved. | Gaming News & Esports</p>
+    </footer>
+
+    <script>
+        // Background Animation
+        function createStars() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                bgAnimation.appendChild(star);
+            }
+
+            // Add comets
+            for (let i = 0; i < 3; i++) {
+                const comet = document.createElement('div');
+                comet.className = 'comet';
+                comet.style.top = Math.random() * 50 + '%';
+                comet.style.left = '-150px';
+                comet.style.animationDelay = (i * 3) + 's';
+                bgAnimation.appendChild(comet);
+            }
+        }
+
+        // Initialize
+        createStars();
+
+        // Admin Panel Toggle
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'none' || !panel.style.display ? 'block' : 'none';
+        }
+
+        // Local Storage for Posts
+        let posts = JSON.parse(localStorage.getItem('cometxtrPosts')) || [];
+
+        // Load YouTube Videos
+        async function loadYouTubeVideos() {
+            const videosContainer = document.getElementById('youtubeVideos');
+            const loading = document.getElementById('videosLoading');
+            const channelId = 'UCut-LIzJ4yoaLLO1ivE6jQQ';
+            
+            loading.classList.add('active');
+
+            // Sample video IDs - Replace with actual API integration
+            const sampleVideos = [
+                { id: 'dQw4w9WgXcQ', title: 'Latest Gaming News' },
+                { id: 'dQw4w9WgXcQ', title: 'Esports Tournament Highlights' },
+                { id: 'dQw4w9WgXcQ', title: 'Game Review: Latest Release' }
+            ];
+
+            setTimeout(() => {
+                loading.classList.remove('active');
+                
+                sampleVideos.forEach(video => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'video-card';
+                    videoCard.innerHTML = `
+                        <div class="video-thumbnail">
+                            <iframe 
+                                src="https://www.youtube.com/embed/${video.id}" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="video-info">
+                            <h3>${video.title}</h3>
+                            <p>Watch on YouTube</p>
+                        </div>
+                    `;
+                    videosContainer.appendChild(videoCard);
+                });
+            }, 1000);
+        }
+
+        // Display Posts
+        function displayPosts() {
+            const newsContainer = document.getElementById('blogPosts');
+            const esportsContainer = document.getElementById('esportsPosts');
+            const postsListContainer = document.getElementById('postsList');
+            
+            newsContainer.innerHTML = '';
+            esportsContainer.innerHTML = '';
+            
+            // Admin posts list
+            let adminHTML = '<h3 style="margin-bottom: 1rem; color: var(--primary);">Manage Posts</h3>';
+            
+            posts.forEach((post, index) => {
+                const postCard = `
+                    <div class="blog-card">
+                        <div class="blog-image">${post.emoji || '🎮'}</div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>📅 ${post.date}</span>
+                                <span>📂 ${post.category}</span>
+                            </div>
+                            <h3>${post.title}</h3>
+                            <p>${post.content.substring(0, 150)}...</p>
+                        </div>
+                    </div>
+                `;
+
+                if (post.category === 'news') {
+                    newsContainer.innerHTML += postCard;
+                } else {
+                    esportsContainer.innerHTML += postCard;
+                }
+
+                adminHTML += `
+                    <div class="post-item">
+                        <div>
+                            <strong>${post.title}</strong>
+                            <p style="color: rgba(226, 232, 240, 0.6); font-size: 0.9rem;">${post.category} - ${post.date}</p>
+                        </div>
+                        <button class="delete-btn" onclick="deletePost(${index})">Delete</button>
+                    </div>
+                `;
+            });
+
+            postsListContainer.innerHTML = adminHTML;
+
+            // Add sample posts if none exist
+            if (posts.length === 0) {
+                const samplePosts = [
+                    {
+                        title: 'GTA 6 Latest Updates & Release Date',
+                        category: 'news',
+                        content: 'Rockstar Games has announced exciting new details about GTA 6. The highly anticipated game is expected to revolutionize open-world gaming with its stunning graphics and immersive gameplay.',
+                        emoji: '🎮',
+                        date: new Date().toLocaleDateString()
+                    },
+                    {
+                        title: 'BGMI Tournament: Teams Compete for ₹10 Lakhs',
+                        category: 'esports',
+                        content: 'The biggest BGMI tournament of the year is underway with top Indian teams battling for the massive prize pool. Watch as the best players showcase their skills.',
+                        emoji: '🏆',
+                        date: new Date().toLocaleDateString()
+                    },
+                    {
+                        title: 'Top 5 Free Games on Steam This Month',
+                        category: 'news',
+                        content: 'Discover the best free-to-play games available on Steam right now. From action-packed shooters to strategic multiplayer games, there is something for everyone.',
+                        emoji: '🎁',
+                        date: new Date().toLocaleDateString()
+                    }
+                ];
+                
+                posts = samplePosts;
+                localStorage.setItem('cometxtrPosts', JSON.stringify(posts));
+                displayPosts();
+            }
+        }
+
+        // Submit Post
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newPost = {
+                title: document.getElementById('postTitle').value,
+                category: document.getElementById('postCategory').value,
+                content: document.getElementById('postContent').value,
+                emoji: document.getElementById('postEmoji').value || '🎮',
+                date: new Date().toLocaleDateString()
+            };
+
+            posts.unshift(newPost);
+            localStorage.setItem('cometxtrPosts', JSON.stringify(posts));
+            
+            // Reset form
+            document.getElementById('postForm').reset();
+            
+            // Refresh display
+            displayPosts();
+            
+            alert('Post published successfully! 🎉');
+        });
+
+        // Delete Post
+        function deletePost(index) {
+            if (confirm('Are you sure you want to delete this post?')) {
+                posts.splice(index, 1);
+                localStorage.setItem('cometxtrPosts', JSON.stringify(posts));
+                displayPosts();
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            loadYouTubeVideos();
+            displayPosts();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
